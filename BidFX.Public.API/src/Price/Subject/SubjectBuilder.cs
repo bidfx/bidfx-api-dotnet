@@ -19,6 +19,7 @@ namespace BidFX.Public.API.Price.Subject
         private static readonly ILogger Log = Serilog.Log.ForContext(Constants.SourceContextPropertyName, "SubjectBuilder");
         private string[] _components;
         private int _size;
+        private object _correlation;
 
         /// <summary>
         /// Creates a new subject from the components that have been set.
@@ -26,7 +27,18 @@ namespace BidFX.Public.API.Price.Subject
         /// <returns></returns>
         public Subject CreateSubject()
         {
-            return new Subject(GetComponents());
+            return new Subject(GetComponents(), _correlation);
+        }
+
+        /// <summary>
+        /// Associates an application-defined object with the subject created by this builder.
+        /// </summary>
+        /// <param name="correlation">the object to associate with the subject</param>
+        /// <returns>the builder so that calls can be chained</returns>
+        public SubjectBuilder SetCorrelation(object correlation)
+        {
+            _correlation = correlation;
+            return this;
         }
 
         /// <summary>
@@ -47,6 +59,7 @@ namespace BidFX.Public.API.Price.Subject
             _size = subject.Size() << 1;
             _components = new string[_size];
             Array.Copy(subject.InternalComponents(), 0, _components, 0, _size);
+            _correlation = subject.Correlation;
         }
 
         /// <summary>
@@ -57,6 +70,7 @@ namespace BidFX.Public.API.Price.Subject
         {
             _size = subjectBuilder._size;
             _components = subjectBuilder.GetComponents();
+            _correlation = subjectBuilder._correlation;
         }
 
         /// <summary>
@@ -193,6 +207,7 @@ namespace BidFX.Public.API.Price.Subject
         public void Clear()
         {
             _size = 0;
+            _correlation = null;
         }
 
         public override string ToString()

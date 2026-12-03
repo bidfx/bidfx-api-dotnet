@@ -139,6 +139,30 @@ namespace BidFX.Public.API.Price.Subject
         }
 
         [Test]
+        public void CorrelationIsAvailableOnSubjectAndPreservedWhenCloning()
+        {
+            object correlation = new object();
+            Subject subject = new SubjectBuilder()
+                .SetComponent("Symbol", "One")
+                .SetCorrelation(correlation)
+                .CreateSubject();
+
+            Assert.AreSame(correlation, subject.Correlation);
+            Assert.AreSame(correlation, new SubjectBuilder(subject).CreateSubject().Correlation);
+            Assert.AreEqual(new Subject("Symbol=One"), subject);
+            Assert.AreEqual("Symbol=One", subject.ToString());
+        }
+
+        [Test]
+        public void FormattedSubjectCanBeCreatedWithCorrelation()
+        {
+            object correlation = new object();
+            Subject subject = new Subject("Symbol=One", correlation);
+
+            Assert.AreSame(correlation, subject.Correlation);
+        }
+
+        [Test]
         public void TestGetHashCodeIsNotZero()
         {
             Assert.IsTrue(mSubject.GetHashCode() != 0);

@@ -17,21 +17,24 @@ namespace BidFX.Public.API.Price.Subject
         private int _hash;
 
         /// <summary>
-        /// Creates a new subject.
+        /// Creates a new subject with an associated correlation object.
         /// </summary>
         /// <param name="formattedSubject">a formatted subject string</param>
-        public Subject(string formattedSubject) : this(BuildComponents(formattedSubject))
+        /// <param name="correlation">an application-defined correlation object</param>
+        public Subject(string formattedSubject, object correlation = null) : this(BuildComponents(formattedSubject), correlation)
         {
         }
 
-        /// <summary>
-        /// Creates a subject from an array of components. A dangerous constructor that should only be called by a subject builder to ensure the subject is valid.
-        /// </summary>
-        /// <param name="components">the components</param>
-        internal Subject(string[] components)
+        internal Subject(string[] components, object correlation = null)
         {
             _components = components;
+            Correlation = correlation;
         }
+
+        /// <summary>
+        /// Gets the application-defined object associated with this subject.
+        /// </summary>
+        public object Correlation { get; private set; }
 
         private static string[] BuildComponents(string formattedSubject)
         {

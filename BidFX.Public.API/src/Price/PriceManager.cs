@@ -364,7 +364,7 @@ namespace BidFX.Public.API.Price
                 {
                     _session.PriceUpdateEventHandler(this, new PriceUpdateEvent
                     {
-                        Subject = subject,
+                        Subject = subscription.Subject,
                         AllPriceFields = subscription.AllPriceFields,
                         ChangedPriceFields = priceUpdate
                     });
@@ -389,7 +389,7 @@ namespace BidFX.Public.API.Price
                 {
                     _session.SubscriptionStatusEventHandler(this, new SubscriptionStatusEvent
                     {
-                        Subject = subject,
+                        Subject = subscription == null ? subject : subscription.Subject,
                         SubscriptionStatus = status,
                         StatusReason = reason
                     });
